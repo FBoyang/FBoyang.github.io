@@ -103,14 +103,13 @@ const { Content } = await render(post);
     margin-bottom: var(--spacing-sm);
   }
   .prose :global(blockquote) {
-    border-left: 4px solid var(--accent-color);
-    padding: var(--spacing-md) var(--spacing-lg);
-    margin: var(--spacing-lg) 0;
-    background: var(--bg-tertiary);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    margin: var(--spacing-lg) clamp(1rem, 4vw, 2.5rem);
+    font-style: italic;
+    color: var(--text-secondary);
   }
   .prose :global(.katex-display) {
     overflow-x: auto;
     padding: var(--spacing-sm) 0;
   }
 </style>
+

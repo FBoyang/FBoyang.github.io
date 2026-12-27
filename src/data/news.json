@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-12",
+    "featured": true,
+    "text": "Excited to present [STRAND](https://neurips.cc/virtual/2026/loc/atlanta/poster/152460) at NeurIPS 2026 and grateful to receive a travel grant supporting my attendance!"
+  },
+  {
+    "date": "2026-10",
+    "featured": true,
+    "text": "Our paper on [modeling genetic variation](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1012321) appeared in *PLOS Genetics*."
+  },
+  {
+    "date": "2026-08",
+    "featured": true,
+    "text": "Our paper on [predicting single-cell responses to drugs](https://www.nature.com/articles/s42256-026-01286-w) appeared in *Nature Machine Intelligence*."
+  },
+  {
+    "date": "2026-06",
+    "featured": false,
+    "text": "I gave a talk on STRAND at the [Multiomics Reading Group](https://multiomics-reading-group.github.io/index.html)."
+  },
+  {
+    "date": "2026-05",
+    "featured": true,
+    "text": "Congratulations to Sameer Gabbita, an undergraduate I mentored, on joining the first cohort of [Arc AIxBio Fellows](https://arcinstitute.org/programs/aixbio-fellows)!"
+  },
+  {
+    "date": "2025-12",
+    "featured": false,
+    "text": "Our paper on [FAME](https://www.nature.com/articles/s41588-025-02411-y), a test for genetic interactions in biobanks, appeared in *Nature Genetics*."
+  },
+  {
+    "date": "2025-02",
+    "featured": false,
+    "text": "I joined [Harvard Medical School](https://dbmi.hms.harvard.edu/people/boyang-fu) as a postdoctoral research fellow in the Department of Biomedical Informatics."
+  },
+  {
+    "date": "2024-10",
+    "featured": false,
+    "text": "I wrote about [evaluating Evo](/blog/2024-10-24-genetic-llm-evo/), a language model for DNA."
+  },
+  {
+    "date": "2024-09",
+    "featured": false,
+    "text": "Our paper on [QuadKAST](https://genome.cshlp.org/content/34/9/1294) appeared in the September issue of *Genome Research*."
+  },
+  {
+    "date": "2023-08",
+    "featured": false,
+    "text": "Our paper on [FastKAST](https://www.nature.com/articles/s41467-023-40346-2) appeared in *Nature Communications*."
+  }
+]

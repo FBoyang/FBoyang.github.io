@@ -1,75 +1,50 @@
 ---
-const pathname = new URL(Astro.request.url).pathname;
-const currentPath = pathname.slice(1); // remove the first "/"
+const path = Astro.url.pathname;
+const links = [
+  ["Home", "/"],
+  ["Publications", "/publications/"],
+  ["Experience", "/experience/"],
+  ["Teaching", "/teaching/"],
+  ["Blog", "/blog/"],
+  ["About", "/about/"],
+];
 ---
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="site-title"><b>Boyang</b></a>
-    <nav class="site-nav">
-      <a href="/" class={currentPath === "" ? "active" : ""}>Home</a>
-      <a href="/publications" class={currentPath.startsWith("publications") ? "active" : ""}>Publications</a>
-      <a href="/experience" class={currentPath.startsWith("experience") ? "active" : ""}>Experience</a>
-      <a href="/teaching" class={currentPath.startsWith("teaching") ? "active" : ""}>Teaching</a>
-      <a href="/blog" class={currentPath.startsWith("blog") ? "active" : ""}>Blog</a>
-      <a href="/about" class={currentPath.startsWith("about") ? "active" : ""}>About</a>
-    </nav>
-  </div>
+<header id="top">
+  <a class="home" href="/" aria-label="Boyang Fu, home">
+    <img src="/helix.svg" alt="" width="102" height="42" />
+    {path !== "/" && <span>Boyang Fu</span>}
+  </a>
+  <nav aria-label="Main">
+    {links.map(([label, url]) => (
+      <a href={url} aria-current={(path === url || (url !== "/" && (path === url.slice(0, -1) || path.startsWith(url)))) ? "page" : undefined}>{label}</a>
+    ))}
+  </nav>
 </header>
 <style>
-  .site-header {
-    background-color: rgba(255, 255, 255, 0.85); /* fallback */
-    background-color: var(--bg-secondary);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--bg-tertiary);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  header, nav, .home { display: flex; align-items: center; }
+  header { justify-content: space-between; width: var(--page); margin: auto; min-height: 80px; border-bottom: 1px solid var(--rule); }
+  .home { flex: none; color: var(--text-primary); font: 1.28rem var(--font-serif); gap: .85rem; }
+  .home img { display: block; }
+  nav { gap: clamp(1rem, 2.4vw, 2rem); font-size: .975rem; }
+  nav a { padding: .65rem 0; color: var(--text-secondary); }
+  nav a[aria-current], nav a:hover { color:var(--accent-color); text-decoration: underline; text-underline-offset:.4em; text-decoration-color:var(--helix); }
+  @media(max-width:930px) {
+    .home span { display: none; }
+    .home img { width:85px; height:35px; }
   }
-  .header-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-sm) var(--spacing-lg);
-    min-height: 4rem;
+  @media(max-width:740px) {
+    header { padding-block:.55rem; gap:.9rem; }
+    nav { display:grid; grid-template-columns:auto auto auto; column-gap:clamp(.68rem, 4vw, 2rem); row-gap:0; font-size: .89rem; }
+    nav a { padding:.32rem 0; }
+    .home img { width:68px; height:28px; }
   }
-  .site-title {
-    font-size: 1.25rem;
-    color: var(--text-primary);
-    text-decoration: none;
-    letter-spacing: -0.025em;
+  @media(max-width:410px) {
+    nav { column-gap:3.2vw; font-size:.85rem; }
+    header { gap:.5rem; }
+    .home img { width:51px; height:21px; }
   }
-  .site-nav {
-    display: flex;
-    gap: var(--spacing-md);
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .site-nav a {
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 0.9rem;
-    padding: var(--spacing-sm) 0;
-    border-bottom: 2px solid transparent;
-  }
-  .site-nav a:hover {
-    color: var(--accent-color);
-  }
-  .site-nav a.active {
-    color: var(--accent-color);
-    border-bottom-color: var(--accent-color);
-  }
-  
-  @media (max-width: 600px) {
-    .header-inner {
-      flex-direction: column;
-      gap: var(--spacing-sm);
-      padding: var(--spacing-md) var(--spacing-sm);
-    }
-    .site-nav {
-      gap: var(--spacing-sm);
-      width: 100%;
-      justify-content: center;
-    }
+  @media(max-width:355px) {
+    nav { column-gap: .55rem; font-size: .8rem; }
+    .home img { width:42px; height:auto; }
   }
 </style>

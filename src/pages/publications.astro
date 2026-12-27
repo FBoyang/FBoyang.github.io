@@ -3,160 +3,110 @@ import Layout from "../layouts/Layout.astro";
 import PublicationCard from "../components/PublicationCard.astro";
 import { getCollection } from "astro:content";
 
-const publications = await getCollection("publications");
-// Sort by date descending
-publications.sort((a, b) => {
-  const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
-  const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
-  return dateB - dateA;
-});
-
+const records = await getCollection("publications");
+// A journal entry can carry its earlier workshop link, even when the old file still exists.
+const earlierVersions = new Set(records.map(({data}) => data.earlier_version?.url).filter(Boolean));
+const publications = records.filter(({data}) => !data.paperurl || !earlierVersions.has(data.paperurl));
+publications.sort((a,b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 const featuredPublications = publications.filter((pub) => pub.data.featured);
-const otherPublications = publications; // Keep all in chronological order
+const choices = ["All", "Journals", "Conferences", "Preprints"];
 ---
-
-<Layout title="Publications | Boyang">
+<Layout title="Publications | Boyang Fu" description="Featured work and a complete list of my published papers and preprints, with links to code and demos.">
   <div class="container section">
     <h1>Publications</h1>
-    <p class="subtitle">
-      A complete list of my published papers and preprints.
-    </p>
-
-    {
-      featuredPublications.length > 0 && (
-        <section class="featured-section">
-          <h2>Featured Work</h2>
-          <div class="featured-list">
-            {featuredPublications.map((pub) => (
-              <PublicationCard publication={pub} compact={false} />
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    <section class="all-publications-section">
-      <div class="list-header">
-        <h2>All Publications</h2>
-
-        <div class="format-filters" id="format-filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="Journals">Journals</button>
-          <button class="filter-btn" data-filter="Conferences"
-            >Conferences</button
-          >
-          <button class="filter-btn" data-filter="Preprints">Preprints</button>
+    {featuredPublications.length > 0 && (
+      <section aria-labelledby="featured-work">
+        <div class="heading">
+          <h2 id="featured-work">Featured Work</h2>
+          <a href="#all-publications">Jump to all publications</a>
+        </div>
+        {featuredPublications.map(({id, data: pub}) => (
+          <article id={pub.short_name?.toLowerCase() || id}>
+            <div class="ref">
+              {pub.short_name && <p>{pub.short_name}</p>}
+              <span>{pub.short_venue || pub.venue} {pub.short_venue && pub.date?.getUTCFullYear()}</span>
+            </div>
+            <div class="copy">
+              <h3>{pub.paperurl ? <a href={pub.paperurl}>{pub.title}</a> : pub.title}</h3>
+              {pub.impact_statement && <p>{pub.impact_statement}</p>}
+              <div class="links">
+                {pub.paperurl && <a href={pub.paperurl}>Paper</a>}
+                {pub.code && <a href={pub.code}>Code</a>}
+                {pub.project && <a href={pub.project}>Interactive demo</a>}
+                {pub.resources?.map((link) => <a href={link.url}>{link.label}</a>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+    )}
+    <section aria-labelledby="all-publications">
+      <div class="heading list-title">
+        <h2 id="all-publications">All Publications</h2>
+        <div class="filters" role="group" aria-label="Filter publications" hidden>
+          {choices.map((label) => (
+            <button type="button" data-filter={label} aria-controls="publications-list" aria-pressed={label === "All"}>{label}</button>
+          ))}
         </div>
       </div>
-
-      <div class="publications-list" id="publications-list">
-        {
-          otherPublications.map((pub) => (
-            <div
-              class="pub-list-wrapper"
-              data-format={pub.data.format || "other"}
-            >
-              <PublicationCard publication={pub} compact={true} />
-            </div>
-          ))
-        }
+      <p class="note">An asterisk (*) denotes equal contribution.</p>
+      <div id="publications-list">
+        {publications.map((pub) => (
+          <div class="pub-list-wrapper" data-format={pub.data.format || "other"}>
+            <PublicationCard publication={pub} />
+          </div>
+        ))}
       </div>
     </section>
   </div>
 </Layout>
-
 <script>
-  // Simple Vanilla JS client-side filtering script
-  document.addEventListener("DOMContentLoaded", () => {
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const pubItems = document.querySelectorAll(".pub-list-wrapper");
-
-    if (!filterBtns || !pubItems) return;
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        // Remove active class from all buttons
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        // Add active class to clicked button
-        btn.classList.add("active");
-
-        const formatFn = btn.getAttribute("data-filter");
-
-        pubItems.forEach((item) => {
-          const itemFormat = item.getAttribute("data-format");
-          const htmlItem = item as HTMLElement;
-
-          if (formatFn === "all" || itemFormat === formatFn) {
-            htmlItem.style.display = "block";
-          } else {
-            htmlItem.style.display = "none";
-          }
-        });
-      });
+  const group = document.querySelector<HTMLElement>(".filters");
+  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+  const entries = document.querySelectorAll<HTMLElement>(".pub-list-wrapper");
+  if (group) group.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const selection = button.dataset.filter;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+      for (const item of entries) item.hidden = selection !== "All" && item.dataset.format !== selection;
     });
-  });
+  }
 </script>
-
 <style>
-  .subtitle {
-    color: var(--text-secondary);
-    font-size: 1.15rem;
-    margin-bottom: var(--spacing-xl);
+  .heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.35rem 1rem; padding-bottom:.8rem; border-bottom:1px solid var(--rule); margin-top:1.9rem; }
+  h2, .ref p { margin:0; }
+  .heading a { font-size:.94rem; text-decoration:underline; text-decoration-color:#abcbd8; text-underline-offset:.2em; }
+  .heading a:hover { text-decoration-color:currentColor; }
+  article { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:1.75rem; padding-block:1.35rem; }
+  article + article { border-top:1px solid var(--rule); }
+  .ref p { font:1.42rem/1.15 var(--font-serif); color:var(--text-primary); }
+  .ref span { color:var(--text-muted); font-size:.91rem; display:block; margin-top:.32rem; }
+  .copy h3 { font:400 1.31rem/1.25 var(--font-serif); letter-spacing:-.01em; text-wrap:pretty; }
+  .copy h3 a { color:var(--text-primary); }
+  .copy h3 a:hover { color:var(--accent-color); }
+  .copy p { font-size:.98rem; line-height:1.54; text-wrap:pretty; margin-bottom:.54rem; }
+  .copy .links { font-size:.93rem; gap:.26rem 1.12rem; }
+  .list-title { margin-top:1.45rem; padding-bottom:0; }
+  .list-title h2 { margin-bottom:.74rem; }
+  .note { font-size:.91rem; margin:.7rem 0 .1rem; color:var(--text-muted); }
+  .filters:not([hidden]) { display:flex; flex-wrap:wrap; gap:.25rem 1.45rem; }
+  button { color:var(--accent-color); font:inherit; cursor:pointer; border:0; background:none; padding:.48rem 0; border-bottom:2px solid transparent; }
+  button:is(:hover, [aria-pressed="true"]) { color:var(--text-primary); border-bottom-color:var(--helix); }
+  .pub-list-wrapper { padding:1rem 0; border-bottom:1px solid var(--rule); }
+  .pub-list-wrapper:last-child { border:0; }
+  @media(max-width:850px) {
+    article { grid-template-columns:9rem minmax(0,1fr); gap:1.5rem; }
   }
-  .featured-section {
-    margin-bottom: var(--spacing-xl);
-    padding-bottom: var(--spacing-xl);
-    border-bottom: 2px solid var(--bg-tertiary);
-  }
-  .featured-section h2,
-  .list-header h2 {
-    font-size: 1.5rem;
-    margin-bottom: var(--spacing-md);
-  }
-  .featured-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-  }
-
-  /* Filter Styles */
-  .list-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-md);
-    gap: var(--spacing-sm);
-  }
-  .format-filters {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-  .filter-btn {
-    background: var(--bg-secondary);
-    border: 1px solid var(--bg-tertiary);
-    color: var(--text-secondary);
-    padding: 0.35rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-  }
-  .filter-btn:hover {
-    color: var(--text-primary);
-    border-color: var(--text-muted);
-  }
-  .filter-btn.active {
-    background: var(--text-primary);
-    color: var(--bg-primary);
-    border-color: var(--text-primary);
-  }
-
-  .publications-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0; /* Handled by compact card border-bottom */
+  @media(max-width:700px) {
+    .heading { margin-top:1.35rem; }
+    article { grid-template-columns:1fr; gap:.62rem; }
+    .ref { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .85rem; }
+    .ref span { margin:0; }
+    .ref p { font-size:1.18rem; }
+    .copy h3 { font-size:1.21rem; }
+    .list-title { display:block; }
+    .list-title h2 { margin-bottom:.3rem; }
+    .filters:not([hidden]) { gap:.15rem 1rem; font-size:.95rem; }
   }
 </style>

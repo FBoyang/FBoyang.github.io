@@ -1,30 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
-
 :root {
-  /* Colors */
-  --bg-primary: #f8fafc;
-  /* Slate 50 */
+  --page: min(960px, 100% - 56px);
+  --rule: #d8e3e7;
+  --helix: #16897f;
+  --bg-primary: #ffffff;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f1f5f9;
-  /* Slate 100 */
-  --text-primary: #0f172a;
-  /* Slate 900 */
-  --text-secondary: #475569;
-  /* Slate 600 */
-  --text-muted: #94a3b8;
-  /* Slate 400 */
+  --text-primary: #152f45;
+  --text-secondary: #334c5e;
+  --text-muted: #546977;
   --text-inverted: #ffffff;
 
-  --accent-color: #0369a1;
-  /* Sky 700 - Academic blue */
-  --accent-hover: #0284c7;
-  /* Sky 600 */
+  --accent-color: #036894;
+  --accent-hover: #164462;
   --accent-light: #e0f2fe;
-  /* Sky 100 */
 
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Merriweather', Georgia, serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   /* Layout */
   --max-width: 1000px;
@@ -55,7 +47,7 @@
 
 html, body {
   max-width: 100%;
-  overflow-x: hidden;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -69,7 +61,7 @@ body {
 
 p, a, h1, h2, h3, h4, h5, h6, details, summary, li {
   overflow-wrap: break-word; /* Prevents overflow */
-  word-break: break-word; /* Better fallback */
+  word-break: normal;
 }
 
 h1,
@@ -154,3 +146,19 @@ a:hover {
 .prose a:hover {
   text-decoration-color: var(--accent-hover);
 }
+
+:is(a, button, summary):focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+main h1 { font: 400 2.4rem/1.18 var(--font-serif); }
+main h2 { font: 400 1.6rem/1.24 var(--font-serif); }
+main .section { max-width: 960px; width: var(--page); padding-inline: 0; padding-block: 2.75rem; }
+main :is(article,section,h2):target { scroll-margin-block-start: 1.5rem; }
+main a:hover { text-decoration: underline; text-underline-offset:.18em; }
+main :is(p, .links) a { text-decoration: underline; text-decoration-color: #abcbd8; text-underline-offset:.18em; }
+main :is(p, .links) a:hover { text-decoration-color: currentColor; }
+main .links { display:flex; align-items:baseline; gap:.4rem 1.3rem; flex-wrap:wrap; }
+@media(max-width:740px) {
+  :root { --page: min(100% - 40px, 600px); }
+  main .section { padding-block: 1.8rem; }
+  main h1 { font-size:2.05rem; }
+}
+@media(max-width:355px) { :root { --page: calc(100% - 30px); } }

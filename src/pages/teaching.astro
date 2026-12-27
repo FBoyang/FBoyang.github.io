@@ -1,17 +1,112 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+// One row per student. Institutions refer to where the student was enrolled.
+const mentorship = [
+  {
+    stage: "During my postdoc at Harvard Medical School",
+    students: [
+      ["Soyon Park", "Harvard University", "Ph.D. student", "2026–present"],
+      ["Jiayi (Tracy) Yuan", "Harvard University", "Ph.D. student", "2026–present"],
+      ["Sameer Gabbita", "Johns Hopkins University", "Undergraduate researcher", "2025–2026"],
+    ],
+  },
+  {
+    stage: "During my Ph.D. at UCLA",
+    students: [
+      ["Prateek Anand", "UCLA", "Undergraduate researcher", "2022–2024"],
+      ["Aakarsh Anand", "UCLA", "Undergraduate researcher", "2022–2024"],
+      ["Zhengtong Liu", "UCLA", "Undergraduate researcher", "2021–2023"],
+      ["Henry Koelling", "Carleton College", "Undergraduate researcher", "2021"],
+      ["Nicholas Liu", "Brown University", "Undergraduate researcher", "2021"],
+      ["Trong Pham", "CSU Fullerton", "Undergraduate researcher", "2021"],
+      ["Kevin Delao", "CSU Los Angeles", "Master’s student", "2020"],
+      ["Maya Singh", "UCLA", "Undergraduate researcher", "2020"],
+    ],
+  },
+];
+const totalStudents = mentorship.reduce((n, group) => n + group.students.length, 0);
 ---
 
-<Layout title="Teaching & Courses | Boyang Fu">
+<Layout title="Teaching and mentorship | Boyang Fu">
   <div class="container section">
-    <h1>Courses and Teaching</h1>
+    <h1>Teaching and Mentorship</h1>
+
+    <section class="teach-section">
+      <h2>Teaching at UCLA</h2>
+      <p>I served as a teaching assistant for three computer science courses at UCLA.</p>
+      <div class="course-table assistant">
+        <table>
+          <thead>
+            <tr>
+              <th>Course ID</th>
+              <th>Title</th>
+              <th>Year</th>
+              <th>Instructor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CS 181</td>
+              <td>Formal Languages and Automata Theory</td>
+              <td>2020</td>
+              <td>Prof. Raghu Meka</td>
+            </tr>
+            <tr>
+              <td>CS 144</td>
+              <td>Web Applications</td>
+              <td>2021</td>
+              <td>Prof. John Cho</td>
+            </tr>
+            <tr>
+              <td>CS 146</td>
+              <td>Intro to Machine Learning</td>
+              <td>2022 / 2024</td>
+              <td>Prof. Sriram Sankararaman</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="eval-link">
+        <a href="/files/FU_B._-_24W_COM_SCI_M146_DIS_1H.pdf"
+          >CS 146 teaching evaluation (Winter 2024, PDF)</a
+        >
+      </p>
+    </section>
+
+    <section class="teach-section">
+      <h2 id="mentoring">Mentorship</h2>
+      <p>At Harvard, I have mentored Ph.D. students and an undergraduate researcher on DNA sequence modeling, gene regulation, and spatial transcriptomics. At UCLA, I mentored undergraduates on genetic interactions and feature attribution.</p>
+      <details class="expandable mentorship" id="mentorship" data-nosnippet>
+        <summary>View Mentorship Experience <span>{totalStudents} students</span></summary>
+        <div class="expandable-content">
+          <table aria-label="Research mentorship by institution and year">
+            <thead>
+              <tr>
+                <th scope="col">Student</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Position</th>
+                <th scope="col">Year</th>
+              </tr>
+            </thead>
+            {mentorship.map((group) => (
+              <tbody>
+                <tr class="stage"><th scope="rowgroup" colspan="4">{group.stage}</th></tr>
+                {group.students.map(([name, institution, role, period]) => (
+                  <tr class="student"><th scope="row">{name}</th><td>{institution}</td><td>{role}</td><td>{period}</td></tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+          <p class="outcome">Three UCLA undergraduates I mentored went on to Ph.D. programs.</p>
+        </div>
+      </details>
+      <p><a href="/about/#mentorship">Students’ perspectives on mentorship</a></p>
+    </section>
 
     <section class="teach-section">
       <h2>Courses Taken</h2>
-      <p class="subtitle">
-        Some of the CS/Math/Stats courses I wish to highlight.
-      </p>
-
+      <p class="subtitle">Some of the CS, math, and statistics courses I wish to highlight.</p>
       <details class="expandable">
         <summary>View Courses</summary>
         <div class="expandable-content">
@@ -149,164 +244,35 @@ import Layout from "../layouts/Layout.astro";
         </div>
       </details>
     </section>
-
-    <section class="teach-section">
-      <h2>Teaching Assistantship</h2>
-      <div class="course-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Course ID</th>
-              <th>Title</th>
-              <th>Year</th>
-              <th>Instructor</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>CS 181</td>
-              <td>Formal Languages and Automata Theory</td>
-              <td>2020</td>
-              <td>Prof. Raghu Meka</td>
-            </tr>
-            <tr>
-              <td>CS 144</td>
-              <td>Web Applications</td>
-              <td>2021</td>
-              <td>Prof. John Cho</td>
-            </tr>
-            <tr>
-              <td>CS 146</td>
-              <td>Intro to Machine Learning</td>
-              <td>2022 / 2024</td>
-              <td>Prof. Sriram Sankararaman</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="eval-link">
-        <a href="/files/FU_B._-_24W_COM_SCI_M146_DIS_1H.pdf" target="_blank"
-          >Latest Teaching Evaluation</a
-        >
-      </p>
-    </section>
-
-    <section class="teach-section">
-      <h2>Mentorship Experience</h2>
-      <details class="expandable">
-        <summary>View Mentorship Experience</summary>
-        <div class="expandable-content">
-          <div class="course-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Student</th>
-                  <th>Position</th>
-                  <th>Year</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td
-                    ><a
-                      href="https://www.linkedin.com/in/prateek-anand-21431a1b4/"
-                      target="_blank">Prateek Anand</a
-                    >
-                  </td>
-                  <td>Undergrad student (Now Ph.D. student); UCLA</td>
-                  <td>2022 &ndash; 2024</td>
-                </tr>
-                <tr>
-                  <td
-                    ><a
-                      href="https://www.linkedin.com/in/aakarsh-anand-8943211b4/"
-                      target="_blank">Aakarsh Anand</a
-                    >
-                  </td>
-                  <td>Undergrad student (Now Ph.D. student); UCLA</td>
-                  <td>2022 &ndash; 2024</td>
-                </tr>
-                <tr>
-                  <td
-                    ><a href="https://zhengtong-liu.github.io/" target="_blank"
-                      >Zhengtong Liu</a
-                    >
-                  </td>
-                  <td>Undergrad student (Now Ph.D. student); UCLA</td>
-                  <td>2021 &ndash; 2023</td>
-                </tr>
-                <tr>
-                  <td>Henry Koelling</td>
-                  <td>Undergrad student; Carleton College</td>
-                  <td>2021</td>
-                </tr>
-                <tr>
-                  <td>Nicholas Liu</td>
-                  <td>Undergrad student; Brown University</td>
-                  <td>2021</td>
-                </tr>
-                <tr>
-                  <td>Trong Pham</td>
-                  <td>Undergrad student; CSU Fullerton</td>
-                  <td>2021</td>
-                </tr>
-                <tr>
-                  <td>Kevin Delao</td>
-                  <td>Master student; CSU Los Angeles</td>
-                  <td>2020</td>
-                </tr>
-                <tr>
-                  <td>Maya Singh</td>
-                  <td>Undergrad student; UCLA</td>
-                  <td>2020</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
-    </section>
   </div>
 </Layout>
 
 <style>
+  .teach-section p { max-width:72ch; }
+  .teach-section:last-child { margin-bottom: 0; }
+  h1 { margin-bottom: 2rem; }
+  .teach-section h3 { font-size: 1.11rem; }
   .teach-section {
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: 2.25rem;
   }
   .teach-section h2 {
     font-size: 1.5rem;
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--bg-tertiary);
+    border-bottom: 1px solid var(--rule);
   }
   .subtitle {
     color: var(--text-secondary);
     font-style: italic;
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
   }
   .course-category {
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
   }
   .course-category h3 {
     margin-bottom: var(--spacing-md);
   }
-  .cat-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: white;
-  }
-  .cat-badge.math {
-    background: #4caf50;
-  }
-  .cat-badge.stats {
-    background: #2196f3;
-  }
-  .cat-badge.ml {
-    background: #9c27b0;
-  }
+  .cat-badge { font-size: 1rem; color: var(--accent-color); }
   .course-table {
     overflow-x: auto;
   }
@@ -340,6 +306,7 @@ import Layout from "../layouts/Layout.astro";
     font-size: 0.9rem;
   }
   @media (max-width: 600px) {
+    .expandable .expandable-content { padding: 0 .25rem .6rem; }
     .course-table th,
     .course-table td {
       padding: 0.5rem;
@@ -347,15 +314,14 @@ import Layout from "../layouts/Layout.astro";
     }
   }
 
-  /* Expandable details styling */
+
   .expandable {
-    background: var(--bg-secondary);
-    border: 1px solid var(--bg-tertiary);
-    border-radius: var(--radius-md);
+    border-bottom: 1px solid var(--rule);
+    border-top: 1px solid var(--rule);
     margin-bottom: var(--spacing-md);
   }
   .expandable summary {
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: .75rem 0;
     cursor: pointer;
     font-size: 1rem;
     font-weight: 600;
@@ -369,7 +335,8 @@ import Layout from "../layouts/Layout.astro";
     font-weight: 700;
     font-size: 1.2rem;
     color: var(--accent-color);
-    width: 1.5rem;
+    width: 1rem;
+    flex: none;
     text-align: center;
   }
   .expandable[open] summary::before {
@@ -379,6 +346,46 @@ import Layout from "../layouts/Layout.astro";
     display: none;
   }
   .expandable-content {
-    padding: 0 var(--spacing-lg) var(--spacing-lg) var(--spacing-lg);
+    padding: 0 0 var(--spacing-sm);
+  }
+  .course-table th, .course-table td, .course-table td a {
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  @media (max-width: 600px) {
+    .assistant table, .assistant tbody { display:block; }
+    .assistant thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .assistant tr { display:grid; grid-template-columns:1fr auto; gap:.2rem .75rem; padding:.7rem 0; border-bottom:1px solid var(--rule); }
+    .assistant td { display:block; padding:0; border:0; font-size:.93rem; }
+    .assistant td:first-child { font-weight:600; }
+    .assistant td:nth-child(2), .assistant td:last-child { grid-column:1/-1; }
+    .assistant td:nth-child(3) { grid-column:2; grid-row:1; }
+    .assistant td:last-child { color:var(--text-muted); }
+  }
+  .expandable summary { color:var(--accent-color); font-weight:500; }
+  .expandable summary:hover { text-decoration:underline; text-underline-offset:.2em; }
+  .mentorship summary span { margin-left:auto; font-size:.91rem; font-weight:400; color:var(--text-muted); white-space:nowrap; }
+  .mentorship table { border-collapse:collapse; width:100%; line-height:1.45; font-size:.96rem; }
+  .mentorship th, .mentorship td { padding:.57rem .65rem; border-bottom:1px solid var(--rule); text-align:left; }
+  .mentorship thead th { color:var(--text-muted); font-size:.9rem; font-weight:500; }
+  .mentorship .stage th { font:400 1.15rem/1.4 var(--font-serif); background:var(--bg-tertiary); }
+  .student td:last-child, .mentorship thead th:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .outcome { margin:.9rem 0 .5rem; font-size:.92rem; }
+  .student th { font-weight:500; color:var(--text-primary); }
+  @media(max-width:810px) {
+    .mentorship thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .mentorship table, .mentorship tbody, .mentorship .stage, .mentorship .stage th { display:block; }
+    .mentorship .stage th { font-size:1.07rem; padding:.6rem .45rem; }
+    .student { display:grid; grid-template-columns:1fr auto; gap:.14rem .6rem; padding:.6rem 0; border-bottom:1px solid var(--rule); }
+    .student td, .student th { padding:0; border:0; font-size:.92rem; }
+    .student th { font-weight:600; }
+    .student td:nth-child(2), .student td:nth-child(3) { grid-column:1/-1; color:var(--text-secondary); }
+    .student td:last-child { grid-column:2; grid-row:1; font-size:.86rem; color:var(--text-muted); }
+    .student:last-child { border:0; }
+    .outcome { margin-top:.45rem; }
+  }
+  @media(max-width:405px) {
+    .mentorship summary { display:grid; grid-template-columns:auto 1fr; row-gap:.09rem; }
+    .mentorship summary span { grid-column:2; margin-left:0; }
   }
 </style>

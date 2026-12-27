@@ -1,0 +1,35 @@
+---
+import { monthLabel, newsParts, type NewsEntry } from "../data/news";
+interface Props {
+  entries: NewsEntry[];
+  compact?: boolean;
+}
+const { entries, compact = false } = Astro.props;
+---
+<ul class:list={["updates", { compact }]}>
+  {entries.map((entry) => (
+    <li>
+      <time datetime={entry.date}>{monthLabel(entry.date, compact)}</time>
+      <span>{newsParts(entry.text).map((part) =>
+        part.kind === "link" ? <a href={part.url}>{part.value}</a> :
+        part.kind === "journal" ? <i>{part.value}</i> : part.value
+      )}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .updates { list-style:none; }
+  li { display:grid; grid-template-columns:3.15rem minmax(0,1fr); align-items:baseline; column-gap:.8rem; font-size:1rem; line-height:1.56; text-wrap:pretty; color:var(--text-secondary); }
+  li + li { margin-top:1.14rem; }
+  time { color:var(--text-muted); font-variant-numeric:tabular-nums; font-size:.92rem; white-space:nowrap; }
+  .compact li { grid-template-columns:4.75rem minmax(0,1fr); font-size:.97rem; line-height:1.48; }
+  .compact li + li { margin-top:1.25rem; }
+  .compact time { font-size:.89rem; }
+  a { text-decoration:underline; text-decoration-color:#abcbd8; text-underline-offset:.19em; }
+  a:hover { text-decoration-color:currentColor; }
+  @media(max-width:740px) {
+    li { column-gap:.4rem; grid-template-columns:2.6rem minmax(0,1fr); }
+    .compact li + li { margin-top:1rem; }
+  }
+</style>

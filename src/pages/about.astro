@@ -1,229 +1,67 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
-
-<Layout title="About | Boyang Fu">
+<Layout title="About | Boyang Fu" description="How I mentor students and why I chose computational biology.">
   <div class="container section">
     <h1>About Me</h1>
-
-    <section class="about-section">
+    <section id="mentorship">
       <h2>Mentorship</h2>
-      <blockquote class="motto">
-        "We rise by lifting others." &mdash; Robert Ingersoll
-      </blockquote>
-      <p class="intro-text">
-        Few things bring me more joy than watching the friends I've mentored and
-        worked with grow and succeed. I've been fortunate enough to receive some
-        of their kind words along the way.
-      </p>
-
-      <div class="Mentorship">
-        <details class="Mentorship">
-          <summary
-            ><span><strong>Mentee 1</strong> &ndash; Research mentorship since 2021</span></summary
-          >
-          <p>
-            Boyang has been my research mentor since September 2021. He led me
-            into Professor Sankararaman's research group and offered extensive
-            help in research projects, graduate application, and other aspects.
-            I never feel overwhelmed when working with Boyang: he allows me to
-            explore research topics freely and gives me concrete tasks to work
-            on when I need more direction. Additionally, Boyang is altruistic
-            and helpful. He acknowledged my effort in a research paper even
-            though he did most of the work. He also explained concepts and
-            algorithms patiently to me during his time off. Besides his
-            easygoing and helpful personality, his solid academic background in
-            statistics, machine learning, and genetics make him competent to
-            lead all related research projects. His research and teaching
-            experiences both proved his expertise in the field of machine
-            learning for bioinformatics.
-          </p>
-        </details>
-
-        <details class="testimonial">
-          <summary
-            ><span><strong>Mentee 2</strong> &ndash; Bruins in Genomics 2022 Summer Program</span></summary
-          >
-          <p>
-            Boyang was my direct mentor for the Bruins in Genomics 2022 Summer
-            Program at UCLA. Despite me having little experience in machine
-            learning research, he was extremely helpful and patient in getting
-            me up to speed with the exciting and complex work going on in the
-            lab. His conceptual explanations were very well thought out and
-            clear, allowing me to better understand the overarching goals of the
-            project. He also spent a lot of time with my partner and I each day,
-            making sure we not only succeeded, but enjoyed ourselves along the
-            way. I couldn't have asked for a better mentor for my first large
-            research project!
-          </p>
-        </details>
-
-        <details class="testimonial">
-          <summary
-            ><span><strong>Mentee 3</strong> &ndash; BIG Summer 2022 Research Mentor</span></summary
-          >
-          <p>
-            Boyang was my BIG Summer 2022 research mentor at UCLA. Beyond having
-            an extremely deep understanding of his research field and the
-            problems I faced in my project, he was also constantly motivating me
-            and made me genuinely excited about the future of the research. My
-            project was very novel and open-ended, making some aspects of it
-            difficult to answer immediately. However, even in these cases, he
-            always came up with a plan and thought many steps ahead to determine
-            the best course of action. Boyang was very friendly and made me feel
-            a part of the team from the first day. I am so glad to have worked
-            with him this summer and am excited to continue the research we did
-            together.
-          </p>
-        </details>
+      <blockquote class="motto">“We rise by lifting others.” <span>Adapted from Robert Ingersoll</span></blockquote>
+      <p>Few things bring me more joy than watching the friends I've mentored and worked with grow and succeed. I've been fortunate enough to receive some of their kind words along the way.</p>
+      <div class="voices" data-nosnippet>
+        <figure>
+          <blockquote>“He consistently pushed my thinking and inspired me to consider ideas I would not have reached alone.”</blockquote>
+          <figcaption>Ph.D. student</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Boyang has been very approachable and friendly, always willing to share candid advice.”</blockquote>
+          <figcaption>Undergraduate researcher</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“His conceptual explanations were very well thought out and clear, allowing me to better understand the overarching goals of the project.”</blockquote>
+          <figcaption>Undergraduate researcher</figcaption>
+        </figure>
       </div>
-      <p class="source-link">
-        Source: <a
-          href="https://www.linkedin.com/in/boyang-fu/details/recommendations/?detailScreenTabIndex=0"
-          target="_blank">LinkedIn Recommendations</a
-        >
-      </p>
+      <p class="source">Excerpts from <a href="https://www.linkedin.com/in/boyang-fu/details/recommendations/?detailScreenTabIndex=0">LinkedIn recommendations</a>.</p>
     </section>
 
-    <section class="about-section">
+    <section id="questions">
       <h2>Q&amp;A About My Research</h2>
-      <p class="intro-text">
-        I summarized some of the frequently asked questions from my friends who
-        are not familiar with our field.
-      </p>
-
-      <div class="faq-list">
-        <details class="faq">
-          <summary><span>Am I a biologist or a computer scientist?</span></summary>
-          <p>
-            I consider myself a computer scientist. My daily research routine
-            involves processing data; engaging in method development, designing
-            integrated pipelines for large-scale data analysis; and arguing
-            theoretically and empirically about our results, as other people in
-            this area do. Unlike biologists, I do not touch pipettes, western
-            blot, or experiment model organisms. Maybe one aspect that
-            distinguishes us is the type of data we deal with. We do need to
-            have a decent knowledge of populational genetics, molecular biology,
-            etc., and vital skills for data preprocessing since data in our
-            fields is arguably much more noisy, limited, and less intuitive than
-            other types of data (Image, Natural language).
-          </p>
-        </details>
-
-        <details class="faq">
-          <summary
-            ><span>As a computer science major, why do you study biology?</span></summary
-          >
-          <p>
-            Many computer science researchers develop methods for specific
-            applications. Just like researchers who focus on computer vision,
-            NLP, and cyber-physical systems, we focus on answering biological
-            questions. We need additional effort to understand the data and the
-            relevant biological knowledge to analyze the data.
-          </p>
-        </details>
-
-        <details class="faq">
-          <summary
-            ><span>Why choose computational biology as my research field?</span></summary
-          >
-          <p>
-            I found this is one of the most charming areas. The genetic signal
-            we discovered can help better understand human beings and bring new
-            opportunities for clinical care. We have seen many great works that
-            help us better understand the origin of human beings, the risk of
-            having certain diseases, precision medicine, etc. Yet our knowledge
-            of our own body is still limited, with vast opportunities in this
-            field.
-          </p>
-        </details>
-
-        <!-- <details class="faq">
-          <summary>What methods do I use to solve the questions?</summary>
-          <p>Genetic datasets are usually high dimensional with a limited sample size. Handling this kind of data requires more careful assumptions about the model and solid domain knowledge. Therefore, statistics, linear algebra, and data mining skills are essential for solving the problem.</p>
-        </details> -->
-      </div>
+      <p>Here are a few questions I often get from friends who are unfamiliar with our field.</p>
+      <details>
+        <summary>Am I a biologist or a computer scientist?</summary>
+        <p>I consider myself a computer scientist. My daily research routine involves processing data, developing methods, designing pipelines for large-scale data analysis, and making theoretical and empirical arguments about our results. I don’t use pipettes, run Western blots, or work with model organisms.</p>
+        <p>One thing that distinguishes our field is the type of data we deal with. We need a good understanding of population genetics and molecular biology, along with strong data preprocessing skills. Genetic data can be noisy, limited, and less intuitive to work with than images or natural language.</p>
+      </details>
+      <details>
+        <summary>As a computer science major, why do you study biology?</summary>
+        <p>Many computer science researchers develop methods for specific applications. Just as some researchers focus on computer vision, NLP, or cyber-physical systems, we focus on answering biological questions. To analyze the data, we need to understand the biology behind them.</p>
+      </details>
+      <details>
+        <summary>Why choose computational biology as my research field?</summary>
+        <p>I find this one of the most charming areas of research. The genetic signals we discover can help us better understand human beings and open up new possibilities for clinical care. We’ve already learned a great deal about human origins, the risk of certain diseases, and precision medicine. Yet there’s still so much we don’t know about our own bodies.</p>
+      </details>
     </section>
   </div>
 </Layout>
-
 <style>
-  .about-section {
-    margin-bottom: var(--spacing-xl);
-  }
-  .about-section h2 {
-    font-size: 1.5rem;
-    margin-bottom: var(--spacing-lg);
-    padding-bottom: var(--spacing-sm);
-    border-bottom: 2px solid var(--bg-tertiary);
-  }
-  .motto {
-    border-left: 4px solid var(--accent-color);
-    padding: var(--spacing-md) var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-    font-style: italic;
-    color: var(--text-secondary);
-    background: var(--bg-tertiary);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  }
-  .intro-text {
-    margin-bottom: var(--spacing-lg);
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-  .Mentorship,
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-  }
-  .Mentorship,
-  .faq {
-    background: var(--bg-secondary);
-    border: 1px solid var(--bg-tertiary);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-  }
-  .Mentorship summary,
-  .faq summary {
-    padding: var(--spacing-md) var(--spacing-lg);
-    cursor: pointer;
-    font-size: 1rem;
-    color: var(--text-primary);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-  }
-  .Mentorship summary::before,
-  .faq summary::before {
-    content: "+";
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--accent-color);
-    flex-shrink: 0;
-    width: 1.5rem;
-    text-align: center;
-  }
-  .Mentorship[open] summary::before,
-  .faq[open] summary::before {
-    content: "\2212";
-  }
-  .Mentorship summary::-webkit-details-marker,
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .Mentorship p,
-  .faq p {
-    padding: 0 var(--spacing-lg) var(--spacing-lg)
-      calc(var(--spacing-lg) + 1.5rem + var(--spacing-sm));
-    color: var(--text-secondary);
-    line-height: 1.7;
-    font-size: 0.95rem;
-  }
-  .source-link {
-    margin-top: var(--spacing-md);
-    font-size: 0.9rem;
-    color: var(--text-muted);
+  section { margin-top:2.1rem; max-width: 71ch; }
+  h2 { margin-bottom:1rem; }
+  .motto { margin:.65rem 0 1.15rem; font:italic 1.35rem/1.45 var(--font-serif); color:#145f61; }
+  .motto span { display:inline-block; font:normal .9rem/1.5 var(--font-sans); color:var(--text-muted); margin-inline-start:.55rem; }
+  .voices { border-left:2px solid #a2cbc8; padding-left:1.25rem; margin-block:1.35rem 1rem; }
+  blockquote { font:1.16rem/1.5 var(--font-serif); color:var(--text-primary); text-wrap:pretty; }
+  figure + figure { margin-top:1.3rem; }
+  figcaption { font-size:.89rem; color:var(--text-muted); margin-top:.23rem; }
+  .source { color:var(--text-muted); font-size:.92rem; }
+  #questions { margin-top:2.8rem; }
+  details { border-top:1px solid var(--rule); }
+  summary { padding:.85rem 0; color:var(--accent-color); cursor:pointer; }
+  summary::marker { font-size:.76em; }
+  details p { padding-left:1rem; }
+  @media(max-width:600px) {
+    .motto span { display:block; margin:.18rem 0 0; }
+    .voices { padding-left:1rem; }
+    .voices blockquote { font-size:1.105rem; }
   }
 </style>

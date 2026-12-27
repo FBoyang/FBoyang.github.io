@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 42" width="102" height="42" fill="none" stroke-linecap="round" stroke-width="3.5">
+  <title>Double helix</title>
+  <defs>
+    <path id="front" d="M3 6C17 6 21 36 35 36S53 6 67 6 85 36 99 36"/>
+    <path id="back" d="M3 36C17 36 21 6 35 6S53 36 67 36 85 6 99 6"/>
+    <clipPath id="crossing"><circle cx="51" cy="21" r="7"/></clipPath>
+  </defs>
+  <path stroke="#71a8b0" stroke-width="1.45" d="M8 8v26M13 13v16M25 13v16M30 8v26M35 6v30M40 8v26M45 13v16M57 13v16M62 8v26M67 6v30M72 8v26M77 13v16M89 13v16M94 8v26"/>
+  <use href="#back" stroke="#12877e"/>
+  <path d="M19 21h.01m63.99 0h.01" stroke="#fff" stroke-width="8.4"/>
+  <use href="#front" stroke="#153b59"/>
+  <circle cx="51" cy="21" r="4.2" fill="#fff"/>
+  <use href="#back" stroke="#12877e" clip-path="url(#crossing)"/>
+</svg>
