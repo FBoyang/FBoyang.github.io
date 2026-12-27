@@ -20,8 +20,8 @@ const selectedResearch = await Promise.all(
     },
     {
       id: "2025-ng-fame",
-      lead: "FAME can test whether a variant’s effect on a trait depends on the rest of the genome, in data from half a million people.",
-      detail: "Random projections reduce the cost of testing this dependence, known as marginal epistasis, from quadratic to linear in sample size. The test remains calibrated across a range of simulated settings, including model misspecification, and all five UK Biobank signals tested in All of Us replicated.",
+      lead: "How does an individual’s genetic background shape the effect of a genetic variant?",
+      detail: "FAME tests a variant for interactions with the rest of the genome, known as marginal epistasis. It uses randomized linear algebra to reduce the cost from quadratic to linear in sample size, scaling to half a million people, and remains calibrated in simulations of common sources of spurious interactions. In the UK Biobank, FAME identified 16 significant signals across 12 complex traits, and all five signals tested in the independent All of Us cohort replicated.",
       figure: {src: "/images/research/fame-fig1.png", width: 1032, height: 593, number: 1,
         alt: "FAME model with additive and marginal epistasis components.",
         source: "https://www.nature.com/articles/s41588-025-02411-y/figures/1"},
