@@ -9,7 +9,7 @@ citation: "Boyang Fu*, Ali Pazokitoroudi*, Zhuozheng Shi, Asha Kar, Albert Xue, 
 featured: true
 short_name: "FAME"
 short_venue: "Nature Genetics"
-impact_statement: "At UCLA, I led the development of FAME, a statistical test for how a variant’s effect depends on the rest of the genome. I identified 16 signals of marginal epistasis across 12 traits in the UK Biobank."
+impact_statement: "FAME tests whether a variant’s effect on a trait depends on the rest of the genome. Randomized linear algebra makes this test of marginal epistasis feasible for half a million people. All five UK Biobank signals tested in All of Us replicated."
 resources: [{"label": "Media coverage (UCLA Health)", "url": "https://www.uclahealth.org/news/release/researchers-develop-new-computational-tool-understand-how"}, {"label": "Karin Hrovatin’s explainer", "url": "https://hrovatin.github.io/posts/scalable_genomics/#efficiently-detecting-epistasis"}]
 format: "Journals"
 theme_tags: ["Scalable ML","Statistical Genetics", "Epistasis"]

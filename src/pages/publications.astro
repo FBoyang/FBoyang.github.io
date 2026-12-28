@@ -9,6 +9,11 @@ const earlierVersions = new Set(records.map(({data}) => data.earlier_version?.ur
 const publications = records.filter(({data}) => !data.paperurl || !earlierVersions.has(data.paperurl));
 publications.sort((a,b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 const featuredPublications = publications.filter((pub) => pub.data.featured);
+// The featured epistasis papers share one entry, oldest first, at the position of the newest paper.
+const epistasis = featuredPublications.filter(({data}) => data.theme_tags?.includes("Epistasis")).reverse();
+const epistasisYears = [epistasis[0], epistasis.at(-1)].map((pub) => pub?.data.date?.getUTCFullYear()).join("–");
+const epistasisResources = epistasis.flatMap(({data}) => data.resources ?? []);
+const featuredEntries = featuredPublications.filter((pub) => !epistasis.includes(pub) || pub === epistasis.at(-1));
 const choices = ["All", "Journals", "Conferences", "Preprints"];
 ---
 <Layout title="Publications | Boyang Fu" description="Featured work and a complete list of my published papers and preprints, with links to code and demos.">
@@ -20,7 +25,35 @@ const choices = ["All", "Journals", "Conferences", "Preprints"];
           <h2 id="featured-work">Featured Work</h2>
           <a href="#all-publications">Jump to all publications</a>
         </div>
-        {featuredPublications.map(({id, data: pub}) => (
+        {featuredEntries.map(({id, data: pub}) => pub.theme_tags?.includes("Epistasis") ? (
+          <article id="epistasis">
+            <div class="ref">
+              <p>Epistasis</p>
+              <span>{epistasisYears}</span>
+            </div>
+            <div class="copy">
+              <h3>How much variation in human traits can genetic interactions explain?</h3>
+              <p>Using kernel methods and randomized linear algebra, we developed several tests for interactions to understand how genetic variants talk to each other to influence gene regulation and human traits in an extremely high-dimensional space with millions of features. Runtime scales linearly with sample size. In nearly 300,000 UK Biobank participants, we found variants whose interactions explained more trait variation than their additive effects. The interacting variants were enriched in regulatory elements.</p>
+              <ul class="papers">
+                {epistasis.map(({id, data: paper}) => (
+                  <li id={paper.short_name?.toLowerCase() || id}>
+                    <span class="name">{paper.short_name || paper.title}</span>
+                    <span class="venue">{paper.short_venue || paper.venue} {paper.short_venue && paper.date?.getUTCFullYear()}</span>
+                    <div class="links">
+                      {paper.paperurl && <a href={paper.paperurl} aria-label={`${paper.short_name || paper.title} paper`}>Paper</a>}
+                      {paper.code && <a href={paper.code} aria-label={`${paper.short_name || paper.title} code`}>Code</a>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {epistasisResources.length > 0 && (
+                <div class="links">
+                  {epistasisResources.map((link) => <a href={link.url}>{link.label}</a>)}
+                </div>
+              )}
+            </div>
+          </article>
+        ) : (
           <article id={pub.short_name?.toLowerCase() || id}>
             <div class="ref">
               {pub.short_name && <p>{pub.short_name}</p>}
@@ -87,6 +120,10 @@ const choices = ["All", "Journals", "Conferences", "Preprints"];
   .copy h3 a:hover { color:var(--accent-color); }
   .copy p { font-size:.98rem; line-height:1.54; text-wrap:pretty; margin-bottom:.54rem; }
   .copy .links { font-size:.93rem; gap:.26rem 1.12rem; }
+  .papers { list-style:none; margin:0 0 .6rem; padding:0; }
+  .papers li { display:grid; grid-template-columns:6rem 13.5rem minmax(0,1fr); align-items:baseline; column-gap:1.1rem; padding-block:.16rem; scroll-margin-top:min(14rem,60vh); }
+  .name { font:1.08rem/1.4 var(--font-serif); color:var(--text-primary); }
+  .venue { color:var(--text-muted); font-size:.91rem; }
   .list-title { margin-top:1.45rem; padding-bottom:0; }
   .list-title h2 { margin-bottom:.74rem; }
   .note { font-size:.91rem; margin:.7rem 0 .1rem; color:var(--text-muted); }
@@ -105,6 +142,8 @@ const choices = ["All", "Journals", "Conferences", "Preprints"];
     .ref span { margin:0; }
     .ref p { font-size:1.18rem; }
     .copy h3 { font-size:1.21rem; }
+    .papers li { grid-template-columns:6rem minmax(0,1fr); column-gap:.85rem; padding-block:.28rem; scroll-margin-top:min(25rem,60vh); }
+    .papers .links { grid-column:2; }
     .list-title { display:block; }
     .list-title h2 { margin-bottom:.3rem; }
     .filters:not([hidden]) { gap:.15rem 1rem; font-size:.95rem; }

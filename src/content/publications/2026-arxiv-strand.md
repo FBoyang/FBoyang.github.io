@@ -10,7 +10,7 @@ citation: "Boyang Fu, Sameer Gabbita, George Dasoulas, Xiang Lin, Shanghua Gao, 
 featured: true
 short_name: "STRAND"
 short_venue: "NeurIPS"
-impact_statement: "At Harvard, I developed STRAND to predict how cells respond to perturbations of regulatory DNA. STRAND uses the sequence around the target site and the cell’s initial gene expression to distinguish between sites in the same gene."
+impact_statement: "STRAND predicts how the same DNA perturbation reshapes the transcriptome in different cell states. It encodes each target site by its DNA sequence. Across three cell lines, STRAND achieved the best average rank on few-shot and unseen-gene benchmarks."
 resources: [{"label": "NeurIPS poster", "url": "https://neurips.cc/virtual/2026/loc/atlanta/poster/152460"}]
 format: "Conferences"
 theme_tags: ["Foundation Model", "Genomics", "Single-cell Perturbation"]
