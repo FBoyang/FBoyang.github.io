@@ -12,6 +12,7 @@ const publicationsCollection = defineCollection({
     venue: z.string().optional(),
     paperurl: z.string().url().or(z.string()).optional(),
     citation: z.string().optional(),
+    citation_short: z.string().optional(),
     featured: z.boolean().optional(),
     earlier_version: z.object({ note: z.string(), url: z.string().url() }).optional(),
     revision: z.string().optional(),

@@ -7,11 +7,9 @@ const venue = publication.data.venue?.replace(new RegExp(",? " + year + "$"), ""
 const showYear = year && !venue?.includes(String(year));
 
 // Bold the author name 'Boyang Fu' and account for first-author asterisks
-const formattedCitation = publication.data.citation
-  ? publication.data.citation
-      .replace(/Boyang Fu\*/g, "<strong>Boyang Fu*</strong>")
-      .replace(/Boyang Fu(?!\*)/g, "<strong>Boyang Fu</strong>")
-  : "";
+const formatAuthors = (names = "") => names.replace(/Boyang Fu\*?/g, "<strong>$&</strong>");
+const { citation, citation_short } = publication.data;
+const authorCount = citation?.split(/,\s*|\s+&\s+/).length;
 ---
 
 <div class="main-info">
@@ -24,7 +22,17 @@ const formattedCitation = publication.data.citation
       publication.data.title
     )}
   </span>
-  <span class="compact-authors" set:html={formattedCitation} />
+  {citation_short ? (
+    <details class="compact-authors">
+      <summary>
+        <span class="short" set:html={formatAuthors(citation_short)} />
+        <span class="full" set:html={formatAuthors(citation)} />
+        <span class="toggle"><span class="short">Show all {authorCount} authors</span><span class="full">Show fewer</span></span>
+      </summary>
+    </details>
+  ) : (
+    <span class="compact-authors" set:html={formatAuthors(citation)} />
+  )}
   {publication.data.venue && (
     <span class="compact-venue">{venue}</span>
   )}
@@ -106,6 +114,11 @@ const formattedCitation = publication.data.citation
     display:block;
     margin-block: .28rem;
   }
+  summary { cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  details:not([open]) .full, details[open] .short { display:none; }
+  .toggle { margin-left:.35rem; font-size:.85rem; color:var(--accent-color); text-decoration:underline; text-decoration-color:#abcbd8; text-underline-offset:.18em; white-space:nowrap; }
+  summary:hover .toggle { text-decoration-color:currentColor; }
   .compact-venue {
     font-style: italic;
     color: var(--text-secondary);
